@@ -1,0 +1,21 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Set the base directory
+RewriteBase /labomanage/
+
+# Redirect direct access to admin files to the main index with appropriate page parameter
+RewriteRule ^admin/monitoring\.php$ index.php?page=admin_monitoring [L,QSA]
+RewriteRule ^admin/dashboard\.php$ index.php?page=admin_dashboard [L,QSA]
+RewriteRule ^admin/incidents\.php$ index.php?page=admin_incidents [L,QSA]
+RewriteRule ^admin/users\.php$ index.php?page=admin_users [L,QSA]
+RewriteRule ^admin/reports\.php$ index.php?page=admin_reports [L,QSA]
+RewriteRule ^admin/settings\.php$ index.php?page=admin_settings [L,QSA]
+
+# Redirect pages/admin/index.php to main index
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+labomanage/pages/admin/index\.php [NC]
+RewriteRule ^ /labomanage/index.php [L,R=301]
+
+# PHP error handling
+php_flag display_errors On
+php_value error_reporting E_ALL
